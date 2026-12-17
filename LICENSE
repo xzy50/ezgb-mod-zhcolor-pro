@@ -18,11 +18,11 @@ and the `LICENSES/` directory for component-specific texts:
          TakWolf's Fusion Pixel Font under the SIL Open Font License 1.1
          (`LICENSES/LICENSE-OFL-1.1.txt`).
 
-  2. 4-in-1 Offline HTML Workbench (`workbench/GBC壁纸一键转换器_ewp_maker.html`):
+  2. 4-in-1 Offline HTML Workbench (`workbench/EZJ四合一像素工作台.html`):
      - Workbench UI, RGB555 Wallpaper Quantizer, GBS/VGM Chip Renderer, Cheat
        Preflight Engine, and `GBAudioPlayerV3` Audio Stub (`Copyright (c) 2022 Jackson Shelton`):
        MIT License (`LICENSES/LICENSE-MIT.txt`).
-     - Embedded 1,610-Game Cheat Database Payload (`CHT_DB_GZ_B64`, derived from
+     - Embedded 1,611-Game Cheat Database Payload (`CHT_DB_GZ_B64`, derived from
        `libretro/libretro-database`): Creative Commons Attribution-ShareAlike 4.0
        International (`CC-BY-SA-4.0`, `LICENSES/LICENSE-CC-BY-SA-4.0.txt`).
      - Embedded Pixel Font Preview Subset (`GB2312_BMP_GZ_B64`, derived from

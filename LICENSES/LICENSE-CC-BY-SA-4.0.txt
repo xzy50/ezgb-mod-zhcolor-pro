@@ -3,7 +3,7 @@ Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)
 
 Applies to:
   - Embedded Game Boy / Game Boy Color Cheat Database Payload (`CHT_DB_GZ_B64`)
-    inside `workbench/GBC壁纸一键转换器_ewp_maker.html`, and any `.json` / `.cht`
+    inside `workbench/EZJ四合一像素工作台.html`, and any `.json` / `.cht`
     database bundles exported from that database.
 
 Upstream Attribution:

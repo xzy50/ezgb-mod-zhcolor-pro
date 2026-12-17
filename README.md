@@ -6,23 +6,23 @@
 [![Font: SIL OFL 1.1](https://img.shields.io/badge/Font-SIL_OFL_1.1-orange.svg)](LICENSES/LICENSE-OFL-1.1.txt)
 [![ROM Size: 1 MB (64 MBC5 Banks)](https://img.shields.io/badge/Kernel_ROM-1_MB_(64_Banks)-0A66C2.svg)](makefile)
 
-面向 **EZ-Flash Junior** 烧录卡的 **1 MB（64 MBC5 ROM Banks）全彩中文定制内核（`v9.1 Pro`）** 与配套 **双端自适应像素复古四合一离线网页工作台**。本项目在官方 `1.06` 开源内核、[`lukesau/ezgb`](https://github.com/lukesau/ezgb) 与基础中文彩版 `ezgb-mod-zhcolor` 的基础上深度重构，将单栏汉化文件选择器全面扩展为集 **自由换位四标签桌面、单键长按 A 首字母检索、多重时间戳存档备份、实验性全盘扩容金手指、零读卡 VGM 与多轨 MIDI 音乐中心、全彩封面 GBM 双倍频立体声、四向丝滑 10 行电子书与透明时钟待机画报** 于一体的掌上工作站。
+面向 **EZ-Flash Junior** 烧录卡的 **1 MB（64 MBC5 ROM Banks）全彩中文定制内核（`v9.1 Pro`）** 与配套 **双端自适应 `EZJ四合一像素工作台.html` 离线工具**。本项目在官方 `1.06` 开源内核、[`lukesau/ezgb`](https://github.com/lukesau/ezgb) 与基础中文彩版 `ezgb-mod-zhcolor` 的基础上深度重构，将单栏汉化文件选择器升级为集 **自由换位四标签桌面、单键长按 A 首字母检索、多重时间戳存档备份、实验性全盘扩容金手指、零读卡 VGM 与多轨 MIDI 音乐中心、全彩封面 GBM 双倍频立体声、四向丝滑 10 行电子书与透明时钟待机画报** 于一体的掌上工作站。
 
 | 固件分页架构 | 双字号缝合像素字库 | 零读卡音乐驻留池 | 离线工作台汉化索引 | 定版 `ezgb.dat` (`v9.1 Pro`) SHA-256 |
 | :---: | :---: | :---: | :---: | :--- |
 | **`1 MB`** (`64 MBC5 Banks`) | **`12px` (8行) / `10px` (10行)** | **`72 KB`** (`三层片上 RAM`) | **`1,611 款`** (`CC-BY-SA-4.0`) | `f92bbbc380d1b3287e9490f7d1e8141b55683509ad9d305f19d8b0669cfad698` |
 
 > [!NOTE]
-> **维护状态说明**：本作品为个人兴趣结合 AI 创作与开源分享，作者目前无精力进行后续功能更新、个别 ROM 兼容性排查或长期维护（Issues / Pull Requests 可能无法及时回复或处理）。仓库已完整公开全部内核 C / SM83 汇编源码、四合一离线网页工作台源码与一键构建脚本（`./build.sh`），欢迎大家基于各模块开源协议自行下载编译构建或 Fork 二次开发。
+> **全 AI 制作与免维护状态说明**：本项目纯属个人兴趣驱动的**全 AI 制作（100% AI-Generated）**开源分享作品——除上游开源基础组件外，全部新增定制内核代码（C / SM83 汇编）、`EZJ四合一像素工作台.html` 前端工具、原创示例游戏/配乐/画报及文档均由 AI 生成并通过编译与硬件时序仿真校验。**作者目前无精力进行后续功能更新、个别 ROM 排障或长期维护（Issues / Pull Requests 可能无法及时回复或处理）**。仓库已完整公开全部源码与一键编译脚本（`./build.sh`），欢迎大家基于各模块开源协议自行下载构建或 Fork 二次开发。
 
 > [!CAUTION]
-> **安全声明：请勿使用本项目更新烧录卡底层固件！如有不当操作导致硬件损坏或数据丢失，作者概不负责。**
+> **安全声明：请勿使用本项目更新烧录卡底层固件！如有不当操作导致硬件损坏或数据丢失，概不负责。**
 >
 > 本项目**仅产出放置于 TF 卡根目录上的内核文件 `ezgb.dat`**，由烧录卡出厂已有的 `stage1`（FW5 / FW6）引导层在每次开机时从存储卡加载至运行内存执行，全程**绝不刷写烧录卡板载 Flash 引导区或 FPGA 固件**；仓库内亦不包含任何底层固件升级镜像（如 `Update_*.gb`）或硬件刷写工具，切勿将 `ezgb.dat` 强行重命名用于固件刷写。替换升级前，请务必先备份 TF 卡原有的 `ezgb.dat` 以及整个 `/SAVER` 存档文件夹！
 
 ![EZ-Flash Junior v9.1 Pro 硬件与实机展示头图](docs/images/hero_console.jpg)
 
-固件全程通过周期精确硅片显存与时序门禁校验：**零 Mode-3 显存或调色板争抢、零 OAM 精灵锁违规、零多块 SD 指令降频**，完美兼容原装 GBC、锂电移植 GBPC、GBA / GBA SP、Analogue Pocket、FPGBC、初代黑白 DMG 及超级任天堂 `SGB / SGB2` 外设。*（注：本文档所有实机界面截图均采用免费开源自制游戏与原创开源曲库在 `v9.1 Pro` 真实固件上逐帧录制，不含任何受版权保护的商业游戏元素。）*
+固件全程通过周期精确硅片显存与时序门禁校验：**零 Mode-3 显存或调色板争抢、零 OAM 精灵锁违规、零多块 SD 指令降频**，兼容原装 GBC、锂电移植 GBPC、GBA / GBA SP、Analogue Pocket、FPGBC、初代黑白 DMG 及超级任天堂 `SGB / SGB2` 外设。*（注：本文档所有实机界面截图均采用免费开源自制游戏与原创开源曲库在 `v9.1 Pro` 真实固件上逐帧录制，不含任何受版权保护的商业游戏元素。）*
 
 ## 全景升级总览：`v9.1 Pro` 对比基础版 `zh color` 新增能力一览
 
@@ -38,7 +38,7 @@
 | **芯片与复音音乐中心** | 无原生音频解码播放器 | 原生播放 **`.vgm`** 与最高 16 轨 **`.mid`**（早期 `.wav` 直读已移除），配 72KB 零读卡缓存与 6 款 60fps 可视化 | 播放期 0 读卡彻底消除电流底噪，支持 30 帧前瞻钢琴卷帘与旋转磁带 |
 | **全彩封面立体声 `.gbm`** | 无独立 `/gbm` 入口，上游循环尾页易回卷爆音 | 独立【高品质音乐】频道驱动 CGB 双倍频真立体声 + `160×144` 八调色板全彩封面，修复尾页无缝跳回 `Bank 1` | 播放期 0 CPU 封面开销，根治尾页越界滑入封面区引发的刺耳爆音 |
 | **四向丝滑 10 行电子书** | 无文本阅读功能 | 自动识别 UTF-8 / GBK / UTF-16LE 的 `.txt / .md`，`SRAM Bank 14` 2KB 缓存 + 512 行偏移表 + 金色燕尾书签 | 上下单行滚动与左右整页快翻均达游戏列表级丝滑，6 主题底色零色差同步 |
-| **`.ewp` 画报与离线工作台** | 无待机屏保与透明时钟，无配套转换工具 | 双显存页 32 色 `.ewp` 全屏画报 + **5 款硬件透明 OAM 时钟**；配套电脑 16:9 + 手机竖屏自适应四合一离线 HTML 工作台 | 双击网页即可纯本地离线批量制作导出 `.ewp / .vgm / .gbm / .cht` 与 `.zip` |
+| **`.ewp` 画报与离线工作台** | 无待机屏保与透明时钟，无配套转换工具 | 双显存页 32 色 `.ewp` 全屏画报 + **5 款硬件透明 OAM 时钟**；配套双端自适应 `EZJ四合一像素工作台.html` | 双击网页即可纯本地离线批量制作导出 `.ewp / .vgm / .gbm / .cht` 与 `.zip` |
 
 ## 九大新增核心功能逐项详解：按键、操作方法与实机效果
 
@@ -94,13 +94,13 @@
 > [!WARNING]
 > **实验性功能提示（Experimental Feature — 不保证所有 ROM 均兼容支持）**
 >
-> 实机金手指属于**实验性附加功能，无法保证对所有 GB / GBC 游戏 ROM 均 100% 兼容或生效**。由于不同商业原版、自制程序、民间汉化版及 Hack 改版 ROM 的 Mapper 切页逻辑、自定义中断向量（VBlank / STAT / Timer）、高频 WRAM 内存覆写方式及空闲扇区分布差异极大，**部分 ROM 开启金手指后可能会出现代码不生效、贴图花屏、破音、死机或存档异常**。
+> 实机金手指属于**实验性附加功能，无法保证对所有 GB / GBC 游戏 ROM 均 100% 兼容或生效**。由于不同商业原版、自制程序、民间汉化版及 Hack 改版 ROM 的 Mapper 切页逻辑（如特殊 `MBC30` / `HuC1` / `HuC3` / `MBC1M` 合卡）、自定义中断向量（VBlank / STAT / Timer）、高频 WRAM 内存覆写方式及空闲扇区分布差异极大，**部分 ROM 开启金手指后可能会出现代码不生效、贴图花屏、破音、死机或存档损坏**。
 > - **强烈建议**：首次在某款游戏上开启金手指前，请务必先通过内核 **「`START` → 存档管理 → 备份当前存档」** 或在电脑上备份一次 `/SAVER/` 存档！
 > - **改版兼容技巧**：对于移动过 ROM 代码段的汉化版或改版游戏，建议优先勾选 `01xxxxxx` 格式的 **GameShark 内存锁定码**；9 位 Game Genie 静态补丁码若因原始校验字节不匹配未命中，内核会自动跳过以降低崩溃风险。
 
 - **底层架构突破**：支持单游戏最高 **128 条中文词条、224 条 Game Genie / GameShark 子码与 440 字节 VBlank ISR 内存锁机器码**。解除早期仅扫末尾 24 页的限制，改为按 `Bank (N-1)..1` **全盘倒序探测 `1.5 KB` `0xFF` 原位空闲槽**；遇到 256 页 100% 填满的 `4 MB` `MBC5` 大作时，在静态确认无 `$3000` 高位页寄存器写冲突后，安全挂载至 **第 257 页（`Bank 256`，总体积仅 `4,112 KB`，拒绝膨胀至 8 MB，且严守 `$0104..$0133` 启动头零改动）**。同时引入 `/SAVER/_CHT_TMP.BIN` **9 扇区硬件指纹防篡改热缓存**，二次启动提速 **4.3 倍**以上（替换打过新补丁的同名 ROM 时会自动识别指纹变化并重建缓存）。
 - **实机按键与分步操作方法**：
-  1. 将与游戏 ROM **主文件名严格一致** 的 `.cht` 文件放入 `/CHEATS/` 目录（可直接将 ROM 拖入随附离线工作台自动匹配生成）。
+  1. 将与游戏 ROM **主文件名严格一致** 的 `.cht` 文件放入 `/CHEATS/` 目录（可直接将 ROM 拖入 `EZJ四合一像素工作台.html` 自动匹配生成）。
   2. 在列表对准游戏按 **`START`**，选中第 2 项 **「金手指: 未开启 / 已开N项」** 按 **`A`** 进入全宽中文勾选窗。
   3. **`上 / 下`** 逐条移动，**`左 / 右`** 整页翻阅，按 **`A`** 切换单条开启/关闭，按 **`START`** 一键 **全关 / 全开**，按 **`B`** 自动保存勾选状态返回；`.cht` 内以星号 `*` 开头的默认词条即使不进菜单直按 `A` 启动游戏也会自动挂载。
 - **随包《星河战隼》实测效果**：发布包与仓库 `examples/star_falcon/` 附带 100% 原创开源纵版射击游戏《星河战隼》（`CRC32=605A5E33`）及 4 项金手指，开启后战机周身环绕金色六边形脉冲能量护罩、召唤左右双悬浮僚机齐射五路散射激光，并锁定 `♥×9`、核爆 `B×9` 与 `2X` 双倍得分。
@@ -112,7 +112,7 @@
 
 ### 功能六：原生芯片与多轨复音音乐中心（`.vgm` 零读卡驻留 + `.mid` 十六轨合成 + 6 款 60fps 动态可视化）
 
-- **对比基础版升级点**：顶栏【媒体 → 音乐】直接驱动掌机 LR35902 四声道音频寄存器回放 `/music/` 目录下的 **`.vgm` 原生芯片音乐** 与 **`.mid / .midi` 标准多轨复音 MIDI（支持 SMF 0/1 最高 16 轨并发）**。联合调度 `SRAM 4..7`、`SVBK 6..7` 与 `SRAM 26..29` 构建 **72 KB 三层高速 RAM 驻留池**：凡 `≤ 72 KB` 的曲目载入后**播放全程 0 次读取 TF 卡**，彻底杜绝耳机口 SD 卡脉冲电流底噪（`> 72 KB` 的超长曲目自动切换单块保时钟流式读取）。*（注：早期实验版的 `.wav` 内核直读模块已自 `v8.8 Pro` 起精简移除，电脑上的 `.wav/.mp3/.flac` 歌曲请使用离线工作台转为下方功能七的 `.gbm` 高品质立体声格式。）*
+- **对比基础版升级点**：顶栏【媒体 → 音乐】直接驱动掌机 LR35902 四声道音频寄存器回放 `/music/` 目录下的 **`.vgm` 原生芯片音乐** 与 **`.mid / .midi` 标准多轨复音 MIDI（支持 SMF 0/1 最高 16 轨并发）**，在 GBC、GBA / SP、DMG 等全系列主机上均可原汁原味发声。联合调度 `SRAM 4..7`、`SVBK 6..7` 与 `SRAM 26..29` 构建 **72 KB 三层高速 RAM 驻留池**：凡 `≤ 72 KB` 的曲目载入后**播放全程 0 次读取 TF 卡**，彻底杜绝耳机口 SD 卡脉冲电流底噪（`> 72 KB` 的超长曲目自动切换单块保时钟流式读取）。*（注：早期实验版的 `.wav` 内核直读模块已自 `v8.8 Pro` 起精简移除，电脑上的 `.wav/.mp3/.flac` 歌曲请使用 `EZJ四合一像素工作台.html` 转为下方功能七的 `.gbm` 高品质立体声格式。）*
 - **实机按键与分步操作方法**：
   1. 按 **`SELECT`** 切至【媒体】，选第 1 项 **「音乐」** 按 **`A`** 打开曲库（蓝色耳机图标为 `.vgm`，绿色音符图标为 `.mid`），按 **`A`** 播放。
   2. **播放控制与混排切歌**：按 **`A`** 暂停/继续（暂停瞬间四声道电平归零无抖动）；按 **`上 / 下`** 在 `.vgm` 与 `.mid` 混合列表间无缝切换上/下一曲；按 **`START`** 不中断音乐切换 **列表循环 / 单曲循环 / 播完即停**。
@@ -123,9 +123,9 @@
 
 ### 功能七：高品质双倍频真立体声音乐卡带（`.gbm` 八调色板全彩封面 + 尾页回跳零爆音）
 
-- **对比基础版升级点**：独立【媒体 → 高品质音乐】频道专门管理 `/gbm/` 目录下的 CGB 双倍频 PCM 音乐镜像（【文件】主列表自动隐藏 `.gbm` 保持游戏清爽，且启动 `.gbm` 不会污染最近游玩记录或生成多余 `.sav` 存档）。深度整合 [`GBAudioPlayerV3`](https://github.com/jbshelton/GBAudioPlayerV3)（支持 `HQ 104 级 / 43,691 Hz` 与 `SHQ 226 级` 真立体声），在锁相环启动前一次性将 `160×144` **8 调色板全彩专辑封面**写入显存（播放期 0 CPU 图形开销），并**根治了上游原版循环尾页越界滑入 `Bank 0` 封面数据区导致刺耳爆音的硬件缺陷**（尾页结束精准跳回 `Bank 1` 音频起点）。
+- **对比基础版升级点**：独立【媒体 → 高品质音乐】频道专门管理 `/gbm/` 目录下的 CGB 双倍频 PCM 音乐镜像（【文件】主列表自动隐藏 `.gbm` 保持游戏清爽，且启动 `.gbm` 不会污染最近游玩记录或生成多余 `.sav` 存档）。深度整合 [`GBAudioPlayerV3`](https://github.com/jbshelton/GBAudioPlayerV3)（支持 `HQ 104 级 / 43,691 Hz` 与 `SHQ 226 级` 真立体声），在锁相环启动前一次性将 `160×144` **8 调色板全彩专辑封面**写入显存（播放期 0 CPU 图形开销），并**根治了上游原版循环尾页越界滑入 `Bank 0` 封面数据区导致刺耳爆音的硬件缺陷**（尾页结束精准跳回 `Bank 1` 音频起点）。*（硬件提示：`.gbm` 依赖 GBC 模拟主音量寄存器混音特性，专为 **GBC / 移植 GBPC / Analogue Pocket / FPGBC** 打造；在采用纯数字 PWM 混音的 GBA / GBA SP 主机上无法正常还原 `.gbm` 模拟波形，GBA 玩家请使用功能六的 `.vgm / .mid`。）*
 - **实机按键与分步操作方法**：
-  1. 在电脑或手机浏览器打开 `workbench/GBC壁纸一键转换器_ewp_maker.html` 第 3 标签【高品质音乐 .GBM】，拖入 `MP3 / FLAC / WAV / OGG` 音频与封面图片，**左侧卡带批次保持默认「4MB 新版标准卡」**，导出 `.gbm` 放入 TF 卡 `/gbm/`。
+  1. 在电脑或手机浏览器打开 `workbench/EZJ四合一像素工作台.html` 第 3 标签【高品质音乐 .GBM】，拖入 `MP3 / FLAC / WAV / OGG` 音频与封面图片，**左侧卡带批次保持默认「4MB 新版标准卡」**，导出 `.gbm` 放入 TF 卡 `/gbm/`。
   2. 在掌机进入【媒体 → 高品质音乐】按 **`A`** 打开专辑列表，选中曲目按 **`A`** 即可载入 PSRAM 点亮全彩封面立体声回放；听完轻按一下烧录卡微动复位键（或重开关机）即可返回内核主菜单。
 
 ![功能七：高品质全彩封面 GBM 双倍频立体声音乐三步实机图](docs/images/oss_plate_07_gbm_hq_stereo.png)
@@ -142,13 +142,13 @@
 ![功能八：四向丝滑 10 行电子书阅读器、金色燕尾书签与暗夜护眼四步实机图](docs/images/oss_plate_08_ebook_reader.png)
 *▲ 左起：① `/book/` 下的原创开源电子书列表；② 经典暖白主题打开《02_夏夜掌机物语》10 行零接缝排版；③ 翻页后按 `START` 留存书签，底栏点亮金色燕尾标（`41%`）；④ 切换为「暗夜黑曜」主题后打开《01_EZJ中文彩版v9.1掌上说明书》的夜间护眼模式。*
 
-### 功能九：全屏 32 色 `.ewp` 待机画报 + 5 款硬件透明 OAM 时钟循环（含双端四合一离线工作台）
+### 功能九：全屏 32 色 `.ewp` 待机画报 + 5 款硬件透明 OAM 时钟循环（含双端 `EZJ四合一像素工作台.html`）
 
 - **对比基础版升级点**：突破 GBC 单显存页 256 图块限制，联合调度双显存页共 **360 个独立硬件图块（`VRAM0: 240 + VRAM1: 120`）与 7 组背景调色板** 呈现固定 `6,192 B` 的 `.ewp` 全屏 32 色像素画报，并利用独立硬件精灵层（OAM）悬浮叠加 **5 款零背景遮挡的实时 RTC 透明时钟**（**① 锁屏大字 · ② 极简胶囊 · ③ 机械翻页 · ④ 左下角标 · ⑤ 底线时钟 · ⑥ 关闭纯画报**）。
 - **实机按键与离线工作台联动**：
   1. **实机看图与一键设待机**：进入【媒体 → 图片】对准 `/image/*.ewp` 直接按 **`START`** 即可弹出 `已设为待机画报`；或按 **`A`** 全屏看图（**`左 / 右`** 淡入淡出切图、**`SELECT`** 单帧瞬切 5 款时钟样式、**`START`** 设为全局待机与听歌画报、**`B`** 退出）。
   2. **闲置自动屏保**：在【设置 → 主题设置】中可将「待机画报」设为内置 4 款（夜樱/雪山/海浪/夜都）或 `TF卡自选`，设定 `5秒..60秒` 闲置淡入；屏保态按 **`SELECT`** 切时钟，按任意其他键 `0.07 秒` 瞬醒回原列表。
-  3. **双端四合一离线工作台**：双击 `workbench/GBC壁纸一键转换器_ewp_maker.html`（零联网单文件，电脑横屏 `16:9` 三步像素流水线 / 手机竖屏 `2×2` 自适应展开，支持 6 套高对比度内核主题切换），内置 **1:1 逐像素复刻的内核 5 款透明时钟实时预览** 与多图 `.zip` 批量导出。
+  3. **双端四合一离线工作台**：双击 `workbench/EZJ四合一像素工作台.html`（零联网单文件，电脑横屏 `16:9` 三步像素流水线 / 手机竖屏 `2×2` 自适应展开，支持 6 套高对比度内核主题切换），内置 **1:1 逐像素复刻的内核 5 款透明时钟实时预览** 与多图 `.zip` 批量导出。
 
 ![功能九：全屏 32 色 EWP 像素画报与五款硬件透明 OAM 时钟实机六联图](docs/images/oss_plate_09_ewp_5clocks.png)
 *▲ 上排左起：① 款式 1 **锁屏大字**（《02_碧海悬崖灯塔》）；② 款式 2 **极简胶囊**（《03_云海黄昏蒸汽列车》）；③ 款式 3 **机械翻页**（《04_竹林月影萤火》）。下排左起：④ 款式 4 **左下角标**（《05_暮色浮空风车岛》）；⑤ 款式 5 **底线时钟**（《01_秋枫古桥山塔》）；⑥ 在图片列表按 `START` 弹出 `已设为待机画报`。*
@@ -159,7 +159,7 @@
 
 ### 1. 三分钟安装与无损升级
 
-- **全新 TF 卡开箱部署**：准备一张 `4GB–32GB` 品牌 TF 卡，格式化为 **FAT32（MBR 分区表，分配单元大小推荐 `32 KB`）**。下载 Release 中的 `ezgb_zh_v9_1_release.zip` 并将其内全部文件与预建文件夹解压到 TF 卡根目录即可插卡开机体验（包内已附带 100% 原创开源示例游戏《星河战隼》及 4 项金手指、《极光雪夜木屋》`.gbm`、原创 `.vgm/.mid`、5 款 `.ewp` 画报与掌上说明书）。
+- **全新 TF 卡开箱部署**：准备一张 `4GB–32GB` 品牌高速 TF 卡（推荐 SanDisk / Samsung Class 10 / U1），格式化为 **FAT32（MBR 分区表，分配单元大小推荐 `32 KB`）**。下载 Release 中的 `ezgb_zh_v9_1_release.zip` 并将其内全部文件与预建文件夹解压到 TF 卡根目录即可插卡开机体验（包内已附带 `EZJ四合一像素工作台.html`、100% 原创开源示例游戏《星河战隼》及 4 项金手指、《极光雪夜木屋》`.gbm`、原创 `.vgm/.mid`、5 款 `.ewp` 画报与掌上说明书）。
 - **基础版 `zh color` / 官方 `1.05e` / `1.06` 老用户无损升级**：无需格式化 TF 卡，先在电脑备份好 TF 卡原有的 `/SAVER` 文件夹与 `ezgb.dat`，随后仅需将新版 **`ezgb.dat`（`1,048,576 B`）覆盖至 TF 卡根目录** 即可（原有游戏存档与设置自动继承）；再按需于根目录新建 `/CHEATS`、`/music`、`/gbm`、`/book`、`/image` 目录放入对应资源。
 
 ### 2. TF 卡标准目录结构与支持格式规范
@@ -191,23 +191,25 @@
 | **`.ewp` 画报与屏保** | `左/右` · `SELECT` · `START` · `B` | 淡入切图 · 切 5 款时钟 · 设为待机 · 退出 | 在图片列表对准 `.ewp` 也可直按 `START` 设待机；屏保态按任意非 `SELECT` 键瞬醒 |
 | **取消开机自动快启** | **开机前按住 `START` 不放** | 拦截当次快启退回主菜单 | 拨开电源前按住 `START` 直至四标签主界面亮起再松开，即可更换其他游戏 |
 
-### 4. 配套四合一离线网页工作台 (`workbench/GBC壁纸一键转换器_ewp_maker.html`) 教程
+### 4. 配套离线工具（`workbench/EZJ四合一像素工作台.html`）使用步骤
 
-直接用电脑或手机浏览器打开 `workbench/GBC壁纸一键转换器_ewp_maker.html`（单文件零外部依赖，离线断网可用）：
+直接用电脑或手机浏览器打开 `workbench/EZJ四合一像素工作台.html`（单文件零外部依赖，离线断网可用）：
 1. **待机画报 `.EWP` 工坊**：拖入单张或多张图片（或点击深红色「示例图片」按钮），在默认展开的构图取景框微调裁切与色彩，点中央掌机下方的 `SELECT` 实时预览 5 款硬件透明时钟，点右下角绿色「导出/批量导出」下载单张 `.ewp` 或多图 `.zip` 放入 `/image/`。
 2. **芯片音乐 `.VGM` 工坊**：拖入 `.gbs` 原声包或 `.vgz` 压缩曲（或点深红色长条按钮载入试听），在默认展开的 GBS 展开策略中选定子曲目与时长，配合 60fps 频谱试听后导出/批量导出 `.vgm` 放入 `/music/`。
 3. **高品质音乐 `.GBM` 工坊**：拖入 `MP3 / FLAC / WAV / OGG` 音源（或点深红色长条按钮载入试听曲），**左侧卡带批次保持默认「4MB 新版标准卡 (32Mbit)」**，点击中央掌机画面更换 `160×144` 八调色板封面，调校右侧防削波增益与截取区间后导出 `.gbm` 放入 `/gbm/`。
 4. **金手指工坊 `.CHT`**：内置 **1,611 款** `CC-BY-SA-4.0` 开源汉化金手指索引库。直接把 `.gb / .gbc` 游戏 ROM 批量拖入虚线框即可按 CRC32 / 卡带内部序列号自动匹配并导出严格同名的 `.cht` 或 `.zip` 包放入 `/CHEATS/`；也支持直接把外部 `.zip / .json / .cht / .ec / .clt` 词库包拖入同一窗口纯本地解压融合进总库。
 
-## 刷机与日常使用必读：七项硬件安全与兼容性注意事项
+## 刷机与日常使用必读：九项硬件安全与社区高频排障注意事项
 
-1. **区分 `4MB` 新卡与 `8MB` 老卡批次，压制 `.gbm` 严守 `≤ 4 MB` 防爆音红线**：早期批次 EZ-Flash Junior 板载运行内存（PSRAM）为 `8 MB (64Mbit)`，而**近年出厂的新批次卡带已统一改为 `4 MB (32Mbit)`**。若在 4MB 新卡上运行超过 4 MB 的 `.gbm` 文件，高位地址会在物理总线上回卷冲进 `Bank 0` 封面头引发剧烈爆音或死机。转换 `.gbm` 时保持工作台默认的 **「4MB 新版标准卡（≤ 4 MB）」** 档位即可 100% 通吃新老全部批次卡带。
+1. **区分 `4MB` 新卡与 `8MB` 老卡批次，压制 `.gbm` 严守 `≤ 4 MB` 防爆音红线**：早期批次 EZ-Flash Junior 板载运行内存（PSRAM）为 `8 MB (64Mbit)`，而**近年出厂的新批次卡带已统一改为 `4 MB (32Mbit)`**。若在 4MB 新卡上运行超过 4 MB 的 `.gbm` 文件，高位地址会在物理总线上回卷冲进 `Bank 0` 封面头引发剧烈爆音或死机。转换 `.gbm` 时保持 `EZJ四合一像素工作台.html` 默认的 **「4MB 新版标准卡（≤ 4 MB）」** 档位即可 100% 通吃新老全部批次卡带。
 2. **`CR1220` 纽扣电池耗尽护档机制与「存盘后重启落盘」习惯**：EZ-Flash Junior 在游玩过程中先将存档保存在电池维持的片上 SRAM 中，**待下次按卡带微动复位键或重开关机回到内核主界面时，才正式写回 TF 卡 `/SAVER/*.sav`**（建议打完重要进度后顺手重启回一次内核完成落盘）。当 `CR1220` 电池耗尽时，`v9.1 Pro` 开机会弹窗告警并**自动拦截残余空 SRAM 回写**（防止空白数据冲刷覆盖 TF 卡上完好的老存档），但请尽快更换新 `CR1220` 电池以正常保存新进度和维持实时时钟。
-3. **内核已移除 `.wav` 直读：音频转换请认准 `.gbm` 与 `.vgm / .mid`**：内核不再支持直接读取原始 `.wav` 文件。电脑上的 `.wav / .mp3 / .flac` 歌曲请用离线工作台压制为带全彩封面的 `.gbm` 放入 `/gbm/`；芯片原声 `.gbs / .vgz` 请用工作台转为未压缩 `.vgm` 放入 `/music/`。
-4. **TF 卡格式化规范（MBR + FAT32 `32KB` 簇）与写卡期禁断电**：底层引导仅支持 **MBR 分区表 + FAT32**（推荐 `4GB–32GB` 卡、`32 KB` 分配单元簇大小，不支持 exFAT / NTFS）。虽然内核已修复 FatFs 扇区写有符号偏移隐患、锁定单块 `0x01/0x81` 保时钟 SPI 并加入 CGB 双倍频 6 轮 TLC 垃圾回收（GC）写等待保护，但在弹出「正在保存...」或「正在载入游戏...」提示期间严禁关机或拔卡。
-5. **金手指 `.cht` 严格同名规则与实验性风险**：`/CHEATS/` 下的 `.cht` 主文件名必须与 ROM 逐字一致（建议直接用离线工作台拖入 ROM 自动生成同名文件）；开启实验性金手指前请先备份存档。
-6. **【设置 → `SGB边框`】在掌机上请保持「关闭」或「自动」**：该选项专为插入超级任天堂 **Super Game Boy（`SGB / SGB2`）** 转接卡点亮电视端彩框而设；日常在 GBC、移植 GBPC、GBA / SP、Analogue Pocket 或 FPGBC 等掌机上游玩请保持「关闭」（定制 `FW6-MOD` 下显示为「自动」），冷启动直跳最快。
-7. **首字母搜索是「单键长按 `A`」，取消快启是「开机前按住 `START`」**：在列表单键长按 `A` 约 0.4 秒呼出拼音首字母搜索，过滤后按 `B` 恢复全列表；若开启了某游戏的开机快启，拨开电源前按住 `START` 不放即可退回四标签主菜单。
+3. **内核已移除 `.wav` 直读，且 `.gbm` 不适用于 GBA / GBA SP 主机**：内核不再支持直接读取原始 `.wav` 文件（电脑上的歌曲请用 `EZJ四合一像素工作台.html` 转为 `.gbm` 放入 `/gbm/`，芯片原声转为 `.vgm` 放入 `/music/`）。此外，由于 `GBAudioPlayerV3` `.gbm` 依赖 GBC 模拟主音量 DAC 脉冲混音，**在改用纯数字 PWM 混音的 GBA / GBA SP / Game Boy Player 上会出现严重失真或无声**——在 GBA 系列主机上听歌请使用全机型兼容的 **【媒体 → 音乐】`.vgm / .mid`**。
+4. **TF 卡格式化规范（MBR + FAT32 `32KB` 簇）与写卡期禁断电**：底层引导仅支持 **MBR 分区表 + FAT32**（推荐 `4GB–32GB` 高速品牌卡、`32 KB` 分配单元簇大小，不支持 exFAT / NTFS；大容量卡可用 `guiformat` 格式化为 FAT32）。虽然内核已修复 FatFs 扇区写有符号偏移隐患、锁定单块 `0x01/0x81` 保时钟 SPI 并加入 CGB 双倍频 6 轮 TLC 垃圾回收（GC）写等待保护，但在弹出「正在保存...」或「正在载入游戏...」提示期间严禁关机或拔卡。
+5. **Analogue Pocket / 早期无后缀 CPU GBC 的卡带底层固件前置要求与 IPS 改机屏供电提醒**：本项目的 `ezgb.dat` 是存储卡内核而非底层固件。若您的卡带插在 Analogue Pocket、FPGBC 或早期 CGB 主机上卡在 `OSINIT` 或报 `Micro SD Initial Error!`，通常是因为卡带出厂底层固件低于官方 `FW5 K1.05RC` 或 TF 卡响应过慢；此外**改装了高亮 IPS 屏幕的掌机瞬时电流较大**，使用劣质干电池或低电量电池时容易在 SD 卡写盘瞬间低压重启掉档，请务必保持电池电量充足。
+6. **macOS 苹果电脑用户拷卡必看（清理 `._*` 隐藏幽灵文件）**：使用 macOS Finder 向 FAT32 TF 卡复制文件时，系统会自动生成大量以 `._` 开头的隐藏资源分叉文件（如 `._01_星河战隼.gbc`），导致掌机列表出现无效重名项。Mac 用户在推出 TF 卡前，请打开终端执行一行 `dot_clean /Volumes/你的TF卡名称` 即可一键彻底清除。
+7. **金手指 `.cht` 严格同名规则与实验性风险**：`/CHEATS/` 下的 `.cht` 主文件名必须与 ROM 逐字一致（建议直接用 `EZJ四合一像素工作台.html` 拖入 ROM 自动生成同名文件）；实机金手指为实验性功能，测试前请先备份存档。
+8. **【设置 → `SGB边框`】在掌机上请保持「关闭」或「自动」**：该选项专为插入超级任天堂 **Super Game Boy（`SGB / SGB2`）** 转接卡点亮电视端彩框而设；日常在 GBC、移植 GBPC、GBA / SP、Analogue Pocket 或 FPGBC 等掌机上游玩请保持「关闭」（定制 `FW6-MOD` 下显示为「自动」），冷启动直跳最快。
+9. **首字母搜索是「单键长按 `A`」，取消快启是「开机前按住 `START`」**：在列表单键长按 `A` 约 0.4 秒呼出拼音首字母搜索，过滤后按 `B` 恢复全列表；若开启了某游戏的开机快启，拨开电源前按住 `START` 不放即可退回四标签主菜单。
 
 ![底层硬件护档告警、RTC 时钟校准、SGB 边框设置与系统版本信息实机四联图](docs/images/oss_plate_10_safety_and_diag.png)
 *▲ 左起：① `CR1220` 电池耗尽开机告警弹窗（自动冻结无效空 SRAM 防覆盖 `/SAVER/` 历史老存档）；② 【设置 → 时钟校准】弹窗（支持开启「时钟备份」同步至 TF 卡）；③ 【设置】底层防护与 `SGB边框` 选项；④ 【设置 → 版本信息】硬件固件与高速存储速率自检卡。*
@@ -234,7 +236,7 @@ shasum -a 256 release/zh/ezgb.dat
 
 - `source/`：内核全部 C 源码、SM83 汇编模块及 `source/font/` 点阵字库与 CP936 码表。
 - `tools/`：UI 文本宽度静态检查、字库/拼音表构建与 ROM 头部打包辅助脚本。
-- `workbench/`：双端自适应像素复古四合一单文件离线网页工作台（`GBC壁纸一键转换器_ewp_maker.html`）。
+- `workbench/`：双端自适应像素复古单文件离线工作台（`EZJ四合一像素工作台.html`）。
 - `examples/star_falcon/`：原创开源全彩 GBC 纵版飞行射击示例游戏《星河战隼 (Star Falcon)》C 源码与金手指说明。
 - `docs/images/`：基于免费开源自制游戏与原创曲库录制的实机功能步进截图与硬件架构图。
 - `LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md` & `LICENSES/`：各模块分立开源许可证全文与上游版权署名。
@@ -243,33 +245,33 @@ shasum -a 256 release/zh/ezgb.dat
 
 ### 1. 按模块分立开源许可证 (Multi-License Compliance)
 
-本仓库遵循各上游开源项目的授权条款，采用**按模块分立兼容授权（Multi-License）**结构。完整上游署名与协议全文请参阅 [`LICENSE`](LICENSE)、[`NOTICE`](NOTICE)、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 及 [`LICENSES/`](LICENSES/) 目录：
+本仓库严格遵循各上游开源项目的授权条款，采用**按模块分立兼容授权（Multi-License）**结构。完整上游署名、文件修改摘要（依据 Apache-2.0 第 4 条）与协议全文请参阅 [`LICENSE`](LICENSE)、[`NOTICE`](NOTICE)、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 及 [`LICENSES/`](LICENSES/) 目录：
 
 | 模块路径 | 上游来源与版权归属 | 适用开源许可证 | 许可证全文 |
 | :--- | :--- | :--- | :--- |
-| `source/*.c`, `source/*.h`, `source/*.s`, `makefile`, `tools/` *(除下述单列文件外)* | EZ-Flash Junior 1.06 Open-Source Kernel & [`lukesau/ezgb`](https://github.com/lukesau/ezgb) (`kernel/mod-1.06` Apache-2.0 grant) & `ezgb-mod-zhcolor-pro` Contributors | **Apache-2.0** | [`LICENSE-APACHE-2.0.txt`](LICENSES/LICENSE-APACHE-2.0.txt) |
+| `source/*.c`, `source/*.h`, `source/*.s`, `makefile`, `tools/` *(除下述单列文件外)* | EZ-Flash Junior 1.06 Open-Source Kernel、[`lukesau/ezgb`](https://github.com/lukesau/ezgb) (`kernel/mod-1.06` Apache-2.0 grant) 及本项目新增定制代码 | **Apache-2.0** | [`LICENSE-APACHE-2.0.txt`](LICENSES/LICENSE-APACHE-2.0.txt) |
 | `source/ff*.c`, `source/ff.h`, `source/ffconf.h`, `source/diskio.*`, `source/ccsbcs.c`, `source/cc936_zh.c` | Elm-Chan FatFs R0.11a — Copyright (C) 2014–2015 ChaN | **FatFs License** *(类 BSD)* | [`LICENSE-FATFS.txt`](LICENSES/LICENSE-FATFS.txt) |
-| `source/drawing.s` | [`gbdk-2020/gbdk-2020`](https://github.com/gbdk-2020/gbdk-2020) — Jon Fuge & GBDK-2020 Team | **GPL-2.0-only WITH linking-exception** | [`LICENSE-GBDK-GPL2-EXCEPTION.txt`](LICENSES/LICENSE-GBDK-GPL2-EXCEPTION.txt) |
-| `source/font/hzk10_*.bin`, `source/font/hzk12_*.bin` 及工作台预览点阵 | [`TakWolf/fusion-pixel-font`](https://github.com/TakWolf/fusion-pixel-font)（缝合像素字体）— Copyright (c) 2022 TakWolf | **SIL OFL 1.1** | [`LICENSE-OFL-1.1.txt`](LICENSES/LICENSE-OFL-1.1.txt) |
+| `source/drawing.s` | [`gbdk-2020/gbdk-2020`](https://github.com/gbdk-2020/gbdk-2020) — Jon Fuge, Michael Hope, Pascal Felber & GBDK-2020 Team *(2022 GPLv2+LE 运行库链接例外授权，允许与 Apache-2.0 代码静态链接并按项目自身协议分发编译后的 ROM 二进制)* | **GPL-2.0-only WITH linking-exception** | [`LICENSE-GBDK-GPL2-EXCEPTION.txt`](LICENSES/LICENSE-GBDK-GPL2-EXCEPTION.txt) |
+| `source/font/hzk10_*.bin`, `source/font/hzk12_*.bin` 及工作台预览字形点阵 | [`TakWolf/fusion-pixel-font`](https://github.com/TakWolf/fusion-pixel-font)（缝合像素字体，Copyright (c) 2022 TakWolf）及其上游 `OFL-1.1` 字源（方舟像素字体 Ark Pixel Font、精品點陣體 9×9 BoutiqueBitmap9x9、俐方體 11號 Cubic 11、Galmuri） | **SIL OFL 1.1** | [`LICENSE-OFL-1.1.txt`](LICENSES/LICENSE-OFL-1.1.txt) |
 | `source/font12*` *(英文分支备用字形)* | [`sunaku/tamzen-font`](https://github.com/sunaku/tamzen-font) — Suraj N. Kurapati & Scott Fial | **Tamzen License** | [`LICENSE-Tamzen.txt`](LICENSES/LICENSE-Tamzen.txt) |
-| `workbench/GBC壁纸一键转换器_ewp_maker.html` *(工作台前端、量化器、GBS 录制器与 `GBAudioPlayerV3` 回放循环)* | `ezgb-mod-zhcolor-pro` Contributors & [`jbshelton/GBAudioPlayerV3`](https://github.com/jbshelton/GBAudioPlayerV3) — Copyright (c) 2022 Jackson Shelton | **MIT License** | [`LICENSE-MIT.txt`](LICENSES/LICENSE-MIT.txt) |
-| `workbench/` 内嵌 1,611 款金手指纯文本兼容索引 (`CHT_DB_GZ_B64`) | 整理汉化自 [`libretro/libretro-database`](https://github.com/libretro/libretro-database) (`cht/Nintendo - Game Boy` & `Game Boy Color`) | **CC-BY-SA-4.0** | [`LICENSE-CC-BY-SA-4.0.txt`](LICENSES/LICENSE-CC-BY-SA-4.0.txt) |
-| `examples/star_falcon/` *(原创示例游戏《星河战隼》)* | `ezgb-mod-zhcolor-pro` Contributors | **Apache-2.0 OR MIT** | [`LICENSE-APACHE-2.0.txt`](LICENSES/LICENSE-APACHE-2.0.txt) / [`LICENSE-MIT.txt`](LICENSES/LICENSE-MIT.txt) |
+| `workbench/EZJ四合一像素工作台.html` *(工作台界面、量化器、GBS 录制器、金手指预检器及 `GBAudioPlayerV3` 回放核)* | 本项目新增前端代码 & [`jbshelton/GBAudioPlayerV3`](https://github.com/jbshelton/GBAudioPlayerV3) — Copyright (c) 2022 Jackson Shelton | **MIT License** | [`LICENSE-MIT.txt`](LICENSES/LICENSE-MIT.txt) |
+| `workbench/` 内嵌 1,611 款金手指纯文本兼容索引数据集 (`CHT_DB_GZ_B64`) | 整理、去加密并汉化自 [`libretro/libretro-database`](https://github.com/libretro/libretro-database) (`cht/Nintendo - Game Boy` & `Game Boy Color`) | **CC-BY-SA-4.0** *(仅适用于该金手指词库数据集本身及导出的词库合集)* | [`LICENSE-CC-BY-SA-4.0.txt`](LICENSES/LICENSE-CC-BY-SA-4.0.txt) |
+| `examples/star_falcon/` *(原创示例游戏《星河战隼》)* | 本项目原创开源自制示例 | **Apache-2.0 OR MIT** | [`LICENSE-APACHE-2.0.txt`](LICENSES/LICENSE-APACHE-2.0.txt) / [`LICENSE-MIT.txt`](LICENSES/LICENSE-MIT.txt) |
 
-### 2. 字体捆绑与再分发附加说明 (SIL Open Font License 1.1)
+### 2. 字体捆绑与上游字源声明 (SIL Open Font License 1.1)
 
-内核 `source/font/` 中的 `10px` 与 `12px` 中文点阵数据转换自 [TakWolf/fusion-pixel-font（缝合像素字体）](https://github.com/TakWolf/fusion-pixel-font)。依据 `SIL OFL 1.1` 条款：允许将字库点阵捆绑嵌入本固件与配套工具中免费分发，但**不得将字库点阵文件本身单独拆出标价售卖**；对字库点阵本身的任何衍生修改仍须遵循 `SIL OFL 1.1`，且不得使用上游保留字体名称作为衍生字体主名称对外发布。
+内核 `source/font/` 中的 `10px` 与 `12px` 中文点阵数据转换自 [TakWolf/fusion-pixel-font（缝合像素字体）](https://github.com/TakWolf/fusion-pixel-font)（其 `10px/12px` 字形融合自同为 `SIL OFL 1.1` 授权的方舟像素字体 `Ark Pixel Font`、`BoutiqueBitmap9x9`、`Cubic 11` 与 `Galmuri`）。依据 `SIL OFL 1.1` 条款：允许将字库点阵捆绑嵌入本固件与配套软件中免费分发，但**严禁将字库点阵文件本身单独拆出标价售卖**；对字库点阵本身的任何衍生修改仍须采用 `SIL OFL 1.1` 授权，且不得使用上游保留字体名称作为衍生字体主名称对外发布。
 
-### 3. AI 辅助创作透明度声明 (AI-Assisted Development Disclosure)
+### 3. 全 AI 制作透明度与开放共享声明 (100% AI-Generated Disclosure)
 
-本项目在定制功能架构设计、C / SM83 汇编代码实现、离线网页工作台开发及文档整理过程中结合了 AI 工具辅助编写，所有产出代码均经过 `GBDK-2020 v4.5.0` 独立净室编译、跨 Bank 符号静态审计与周期精确硬件仿真门禁验证。
+除上述明确列出的上游第三方开源组件外，本项目新增的全部定制内核代码（C / SM83 汇编）、`EZJ四合一像素工作台.html` 离线网页工具、原创示例游戏《星河战隼》、原创芯片与原声乐器示例曲目、5 款 `.ewp` 像素画报及项目文档，**均为个人兴趣驱动下完全由 AI 模型生成的产物（全 AI 制作）**，并经 `GBDK-2020 v4.5.0` 净室编译、跨 Bank 符号静态审计与周期精确硬件时序门禁验证。针对 AI 生成内容在不同司法辖区可能存在的著作权界定差异，项目发起人在适用法律允许的最大范围内，将本项目内由 AI 生成的新增部分按各模块对应开源协议（`Apache-2.0` / `MIT`）无保留开放供社区自由使用、修改与再分发。
 
-### 4. 非官方项目、商标归属与反盗版声明 (Non-Affiliation, Trademarks & Anti-Piracy Policy)
+### 4. 非官方项目、商标归属与反盗版政策 (Non-Affiliation, Trademarks & Anti-Piracy Policy)
 
-1. **非官方无关联声明**：本项目为独立复古硬件爱好者开发的非商业开源技术研究固件与离线转换工具，**与 EZ-Flash 官方团队、Nintendo Co., Ltd.（任天堂株式会社）及任何商业游戏开发商/发行商不存在任何隶属、合作、授权、赞助或背书关系**。
-2. **商标权利归属与指示性兼容索引**：`EZ-Flash`、`Nintendo`、`Game Boy`、`Game Boy Color`、`Game Boy Advance`、`Super Game Boy` 以及离线工作台金手指兼容性索引列表中提及的各商业游戏名称与商标，均归其各自权利人所有。工作台内嵌的 `CC-BY-SA-4.0` 金手指库仅包含纯文本十六进制内存地址与参数代码，引用游戏名称仅用于帮助用户对其合法持有的游戏卡带或个人备份进行**指示性兼容检索（Nominative Compatibility Indexing）**。
-3. **零商业版权 ROM 与媒体资源**：本仓库及配套发布包**绝不包含、不提供、亦不引导下载任何受版权保护的商业游戏 ROM、主机 BIOS 镜像、商业音乐采样或受版权保护的游戏美术素材**。文档截图中用于演示列表与功能的《星河战隼（Star Falcon）》、《[Tobu Tobu Girl](https://github.com/TangramGames/tobu-tobu-girl)》、《[µCity](https://github.com/AntonioND/ucity)》、《[2048-gb](https://github.com/Sanqui/2048-gb)》及所有音乐、画报、短篇文本均为免费开源自制软件或 100% 原创开源作品。请仅将本项目用于合法自制软件（Homebrew）或您个人合法拥有的正版卡带备份。
+1. **非官方无关联声明**：本项目为独立复古硬件爱好者发起的非商业开源技术研究项目，**与 EZ-Flash 官方团队、Nintendo Co., Ltd.（任天堂株式会社）及任何商业游戏开发商/发行商不存在任何隶属、合作、授权、赞助或背书关系**。
+2. **商标权利归属与指示性兼容索引**：`EZ-Flash`、`Nintendo`、`Game Boy`、`Game Boy Color`、`Game Boy Advance`、`Super Game Boy` 以及 `EZJ四合一像素工作台.html` 金手指兼容性索引列表中提及的各商业游戏名称与商标，均归其各自权利人所有。工作台内嵌的 `CC-BY-SA-4.0` 金手指库仅包含纯文本十六进制内存地址与参数代码（依据 `CC-BY-SA-4.0` 第 3(a) 条声明：本项目对上游 `libretro-database` 进行了条目中文翻译、GameShark WRAM0 格式归一化及剔除 Xploder 加密无效码处理），引用游戏名称仅用于帮助用户对其合法持有的游戏卡带或个人备份进行**指示性兼容检索（Nominative Compatibility Indexing）**。
+3. **零商业版权 ROM 与媒体资源**：本仓库及配套发布包**绝不包含、不提供、亦不引导下载任何受版权保护的商业游戏 ROM、主机 BIOS 镜像、商业音乐采样或受版权保护的游戏美术素材**。文档截图中用于演示列表界面的外部开源自制游戏名称——包括 Tangram Games 的《[Tobu Tobu Girl](https://github.com/TangramGames/tobu-tobu-girl)》（代码 `MIT` / 美术资源 `CC-BY-4.0`）、AntonioND 的《[µCity](https://github.com/AntonioND/ucity)》（`GPL-3.0`）、Sanqui 的《[2048-gb](https://github.com/Sanqui/2048-gb)》（`MIT`）——均仅在模拟器截图文件列表中作指示性展示（本仓库未打包分发上述第三方自制游戏 ROM 二进制，仅随包提供本项目自研的《星河战隼》）。请仅将本项目用于合法自制软件（Homebrew）或您个人合法拥有的正版卡带备份。
 
 ### 5. 免责担保与风险自担条款 (No Warranty & Limitation of Liability)
 
-本软件按各适用开源许可证以 **「原样（"AS IS"）」** 提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定用途适用性及不侵权担保）。在任何情况下，作者或贡献者均不对因使用、修改、拷卡运行本软件或启用实验性金手指功能而产生的任何直接、间接、偶然或后果性损失（包括但不限于 TF 卡文件系统损坏、游戏 `.sav` 存档丢失或硬件故障）承担任何责任。**日常升级 `ezgb.dat` 或测试实验性功能前，请务必养成定期备份 TF 卡 `/SAVER/` 存档目录的习惯。**
+本软件按各适用开源许可证以 **「原样（"AS IS"）」** 提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定用途适用性及不侵权担保）。在任何情况下，项目发起人或贡献者均不对因使用、修改、拷卡运行本软件或启用实验性金手指功能而产生的任何直接、间接、偶然或后果性损失（包括但不限于 TF 卡文件系统损坏、游戏 `.sav` 存档丢失或硬件故障）承担任何责任。**日常升级 `ezgb.dat` 或测试实验性功能前，请务必养成定期备份 TF 卡 `/SAVER/` 存档目录的习惯。**
