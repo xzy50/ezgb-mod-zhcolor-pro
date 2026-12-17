@@ -1,0 +1,21 @@
+FatFs License (BSD-Style Permissive License)
+============================================
+
+Applies to:
+  - `source/ff.c`, `source/ff.h`, `source/ff_1.c` .. `source/ff_5.c`,
+    `source/ffconf.h`, `source/diskio.c`, `source/diskio.h`, `source/integer.h`,
+    `source/ccsbcs.c`, `source/cc936_zh.c`
+
+Copyright (C) 2014-2015, ChaN, all right reserved.
+
+FatFs module is an open source software. Redistribution and use of FatFs in
+source and binary forms, with or without modification, are permitted provided
+that the following condition is met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this condition and the following disclaimer.
+
+This software is provided by the copyright holder and contributors "AS IS"
+and any warranties related to this software are DISCLAIMED.
+The copyright owner or contributors be NOT LIABLE for any damages caused
+by use of this software.

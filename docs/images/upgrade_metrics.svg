@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 424" width="680" height="424" role="img" aria-label="基础版 zh color 与 v9.1 Pro 五项关键固件工程指标对比图">
+  <rect x="0" y="0" width="680" height="424" rx="6" fill="#F0F1F5"/>
+  <line x1="224" y1="40" x2="224" y2="372" stroke="#C6CFDC" stroke-width="1"/>
+  <line x1="301.5" y1="40" x2="301.5" y2="372" stroke="#C6CFDC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="379" y1="40" x2="379" y2="372" stroke="#C6CFDC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="456.5" y1="40" x2="456.5" y2="372" stroke="#C6CFDC" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="534" y1="40" x2="534" y2="372" stroke="#C6CFDC" stroke-width="1"/>
+
+  <rect x="224" y="14" width="12" height="12" fill="#8D99AE"/>
+  <text x="242" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#404C60">基础版 zh color / 旧版基线</text>
+  <rect x="424" y="14" width="12" height="12" fill="#1D4ED8"/>
+  <text x="442" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#14369B">v9.1 Pro 定制内核</text>
+
+  <text x="210" y="70" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#111622">金手指空闲槽覆盖页数</text>
+  <rect x="224" y="51" width="29" height="14" fill="#8D99AE"/>
+  <text x="261" y="63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#404C60">末尾 24 页</text>
+  <rect x="224" y="69" width="310" height="16" fill="#1D4ED8"/>
+  <text x="542" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#14369B">255 + 1 页全覆盖</text>
+
+  <text x="210" y="136" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#111622">满载 4MB 游戏扩容占用</text>
+  <rect x="224" y="117" width="310" height="14" fill="#8D99AE"/>
+  <text x="542" y="129" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#404C60">8,192 KB（溢出）</text>
+  <rect x="224" y="135" width="156" height="16" fill="#1D4ED8"/>
+  <text x="388" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#14369B">4,112 KB（省 49.8%）</text>
+
+  <text x="210" y="202" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#111622">金手指二次启动等待耗时</text>
+  <rect x="224" y="183" width="280" height="14" fill="#8D99AE"/>
+  <text x="512" y="195" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#404C60">约 4.8 秒（冷写）</text>
+  <rect x="224" y="201" width="64" height="16" fill="#B45309"/>
+  <text x="296" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#8A2C04">约 1.1 秒（热缓存 4.3×）</text>
+
+  <text x="210" y="268" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#111622">音乐零读卡 RAM 驻留池</text>
+  <rect x="224" y="249" width="6" height="14" fill="#8D99AE"/>
+  <text x="238" y="261" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#404C60">0 KB（无原生解码）</text>
+  <rect x="224" y="267" width="310" height="16" fill="#1D4ED8"/>
+  <text x="542" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#14369B">72 KB（全程 0 读卡）</text>
+
+  <text x="210" y="334" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#111622">单屏同屏显示中文行数</text>
+  <rect x="224" y="315" width="248" height="14" fill="#8D99AE"/>
+  <text x="480" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#404C60">8 行（固定 12px）</text>
+  <rect x="224" y="333" width="310" height="16" fill="#1D4ED8"/>
+  <text x="542" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#14369B">10 行（列表 + 电子书）</text>
+
+  <text x="224" y="402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#404C60">各行按对应指标上限归一化绘制（第 2、3 行条形越短代表空间占用与启动等待越低）</text>
+</svg>

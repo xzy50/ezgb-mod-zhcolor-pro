@@ -1,0 +1,28 @@
+EZ-Flash Junior 1.06 Chinese Color Custom Kernel Pro (ezgb-mod-zhcolor-pro)
+Copyright (c) 2026 ezgb-mod-zhcolor-pro Contributors
+
+This product includes software originally developed by:
+  - EZ-Flash Team (EZ-Flash Junior Kernel 1.05e / 1.06, licensed under Apache License 2.0)
+  - lukesau (`lukesau/ezgb` kernel/mod-1.06 restructuring, STAT VRAM timing fixes,
+    fast launch, star/play tracking, and 64-bank MBC5 makefile support, dual-licensed
+    under Apache License 2.0 / AGPL-3.0; incorporated here under Apache License 2.0)
+  - ChaN (FatFs R0.11a FAT16/FAT32 filesystem module, Copyright (C) 2014-2015 ChaN)
+  - GBDK-2020 Contributors & Jon Fuge (`source/drawing.s`, GPLv2 with linking exception)
+  - TakWolf (Fusion Pixel Font / 缝合像素字体 10px & 12px GB2312 glyph bitmaps,
+    Copyright (c) 2022 TakWolf, licensed under SIL Open Font License 1.1)
+  - Jackson Shelton (`jbshelton/GBAudioPlayerV3` CGB 2x PCM playback loop inside the
+    companion HTML workbench, Copyright (c) 2022 Jackson Shelton, MIT License)
+  - Libretro Database Contributors (`libretro/libretro-database` GB/GBC `.cht` codes
+    curated and translated inside the companion HTML workbench under CC-BY-SA-4.0)
+
+Summary of Major Modifications in `ezgb-mod-zhcolor-pro` (v6.0 - v9.1 Pro):
+  - Designed 64-Bank (1 MB MBC5) full-color Chinese CGB/DMG kernel UI with 4 customizable
+    top tabs (`文件 / 媒体 / 收藏 / 设置`, free 2-slot swap popup & `TABORD=` persistence),
+    6 flicker-free solid color themes, and 32-color `.ewp` standby picture frame + 5 OAM clocks.
+  - Added full-ROM `Bank (N-1)..1` + 4MB `Bank 256` Game Genie / GameShark `.cht` patch
+    & VBlank hook engine with 9-sector anti-IPS hardware fingerprint caching.
+  - Added CGB dual-speed `.gbm`, multi-track polyphonic `.mid`, and chip-accurate `.vgm`
+    media players with real-time hardware visualizers, GB2312 Pinyin initial search, and
+    10-line theme-synced `.txt` e-book reader with bookmark & percentage HUD.
+  - Hardened FatFs sector write signed-offset handling, single-block `0x01/0x81` SD SPI
+    keep-clock transfers, and CGB 2x 6-round TLC MicroSD GC write timeouts.

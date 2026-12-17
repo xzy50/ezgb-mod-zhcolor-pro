@@ -1,0 +1,21 @@
+# GBDK-2020 / SDCC build intermediates & local outputs
+build/
+release/
+*.o
+*.asm
+*.lst
+*.sym
+*.noi
+*.cdb
+*.ihx
+*.map
+*.lk
+*.log
+
+# Python & OS clutter
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp
+*~
