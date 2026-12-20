@@ -11,6 +11,7 @@ UINT8 cfg_played(UINT8 *dst) __banked;	/* mod: ezcfg.c */
 void mq_start(const UINT8 *s, UINT8 x, UINT8 row, UINT8 cells, UINT8 ink, UINT8 paper) __banked;	/* mod: modmisc.c, a name that scrolls */
 void mq_step(void) __banked;
 #include "RTC.h"
+#include "ezcfg.h"
 #include "list12.h"		/* mod: the 12px list */
 #include "UI.h"		/* Show_Error_file() - reported when the ROM's FAT chain is unusable */
 #include "SD_operate.h"	/* sd_err_lba: sector that the read retry gave up on */
@@ -1272,6 +1273,7 @@ UINT32 Send_different_time(UINT32 lasttime)
 		}
 		if((difference<0) || (Control & 0x40))
 			difference = 0;
+		Control = 0;
 
 		Seconds_re += (difference % 60);
 		if (Seconds_re > 59)
@@ -1298,9 +1300,8 @@ UINT32 Send_different_time(UINT32 lasttime)
 		if (Days > 511)
 		{
 			Days %= 512;
-			Control |= 0x80;		/* day counter carry */
+			Control = 0x80;		/* day counter carry, this launch only */
 		}
-		Control &= 0xC0;
 		if (Days > 0xFF) Control |= 0x01;
 	}
 
@@ -1516,15 +1517,15 @@ UINT8 LoadSAVE2SRAM(TCHAR *pfilename,UINT32 filesize)__banked
 				is_RTCsave =1;
 				savesize = savesize&0xFFFFFF00;
 			}
+			else
+			{
+				is_RTCsave =0;
+			}
 
 			/* No cartridge here has more than 128KB of save RAM, so a bigger .sav
 			   is junk: bound the copy loop (256 x 512 bytes) instead of grinding
 			   through whatever size the directory entry claims. */
 			if(savesize > 0x20000UL) savesize = 0x20000UL;
-			else 
-			{
-				is_RTCsave =0;				
-			}
 			
 #ifdef LANG_ZH
 			for(address=0x0000;address<savesize;)
@@ -1734,7 +1735,7 @@ UINT32 Check_game_save_FAT(TCHAR *pfilename)__banked
 	FAT_table_P = (UINT32*)SD_buffer;
 			FAT_table_P[0x1F0/4] = gamefilesize;//size
 			FAT_table_P[0x1F4/4] = 0x1;  //rom copy to psram
-			FAT_table_P[0x1F8/4] = ((&EZcardFs)->csize > 32U) ? 32UL : (UINT32)(&EZcardFs)->csize;
+			FAT_table_P[0x1F8/4] = (fw_bad_load && ((&EZcardFs)->csize > 32U)) ? 32UL : (UINT32)(&EZcardFs)->csize;
 	return 0;
 
 fat_fail:

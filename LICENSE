@@ -1,35 +1,3 @@
-MULTI-COMPONENT OPEN-SOURCE LICENSE OVERVIEW
-================================================================================
-This repository contains distinct components governed by compatible open-source
-licenses according to their upstream provenance. Please see `THIRD_PARTY_NOTICES.md`
-and the `LICENSES/` directory for component-specific texts:
-
-  1. Flashcart Kernel C/SM83 Source (`source/`, `makefile`, `tools/`):
-     Licensed under the Apache License, Version 2.0 (see full text below and
-     `LICENSES/LICENSE-APACHE-2.0.txt`), consistent with EZ-Flash's 1.06 open-source
-     kernel release and `lukesau/ezgb` (`kernel/mod-1.06` Apache-2.0 dual-license grant).
-     Note: Specific third-party files inside `source/` retain their own permissive or
-     exception-granted licenses:
-       - `source/ff*.c`, `source/ff.h`, `source/ffconf.h`, `source/diskio.*`,
-         `source/ccsbcs.c`, `source/cc936_zh.c`: FatFs License (`LICENSES/LICENSE-FATFS.txt`).
-       - `source/drawing.s`: GBDK-2020 GPLv2 with runtime linking exception
-         (`LICENSES/LICENSE-GBDK-GPL2-EXCEPTION.txt`).
-       - `source/font/hzk10_*.bin`, `source/font/hzk12_*.bin`: Derived from
-         TakWolf's Fusion Pixel Font under the SIL Open Font License 1.1
-         (`LICENSES/LICENSE-OFL-1.1.txt`).
-
-  2. 4-in-1 Offline HTML Workbench (`workbench/EZJ四合一像素工作台.html`):
-     - Workbench UI, RGB555 Wallpaper Quantizer, GBS/VGM Chip Renderer, Cheat
-       Preflight Engine, and `GBAudioPlayerV3` Audio Stub (`Copyright (c) 2022 Jackson Shelton`):
-       MIT License (`LICENSES/LICENSE-MIT.txt`).
-     - Embedded 1,611-Game Cheat Database Payload (`CHT_DB_GZ_B64`, derived from
-       `libretro/libretro-database`): Creative Commons Attribution-ShareAlike 4.0
-       International (`CC-BY-SA-4.0`, `LICENSES/LICENSE-CC-BY-SA-4.0.txt`).
-     - Embedded Pixel Font Preview Subset (`GB2312_BMP_GZ_B64`, derived from
-       `TakWolf/fusion-pixel-font`): SIL Open Font License 1.1 (`LICENSES/LICENSE-OFL-1.1.txt`).
-
-================================================================================
-
 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

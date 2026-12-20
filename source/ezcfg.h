@@ -37,6 +37,7 @@ extern UINT8 pop_idx;
 #define SEL_PAPER	BLACK
 #endif
 extern UINT8 cfg_rtcsd, cfg_bootrom, cfg_theme, cfg_ui, cfg_sgb, cgb_mode, tags_hide, cfg_daily, sgb_auto, custom_ok, cfg_can_jump;
+extern UINT8 fw_mod[2], fw_bad_load;
 #ifdef LANG_ZH
 extern UINT8 cfg_recent_fav, cfg_font_small;
 extern UINT8 cfg_wp_mode, cfg_wp_time, cfg_wp_clk;

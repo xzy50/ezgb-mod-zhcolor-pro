@@ -12,6 +12,7 @@
 #include "ezgb_hw.h"
 #include "main.h"
 #include "ff.h"
+#include "ezcfg.h"
 #include "SD_operate.h"
 #include "Bank_fun.h"
 #include "s4_pages.h"
@@ -300,7 +301,7 @@ UINT8 cht_patch_cache_try_b(const UINT8 *m4) __banked
 	memcpy(SD_buffer + 0x1F0U, &pfsz, 4U);
 	v32 = 1UL;
 	memcpy(SD_buffer + 0x1F4U, &v32, 4U);
-	v32 = (UINT32)((csize > 32U) ? 32U : csize);
+	v32 = (UINT32)((fw_bad_load && (csize > 32U)) ? 32U : csize);
 	memcpy(SD_buffer + 0x1F8U, &v32, 4U);
 
 	m_Type            = (enum CartridgeTypes)mt_out;
@@ -767,6 +768,6 @@ UINT8 cht_splice_fat_table_b(UINT32 orig_fsize, UINT8 exp_bank_on) __banked
 	out_fat[(UINT8)((out_cnt << 1) + 1)] = 0x00000000UL;
 	out_fat[0x1F0U / 4U] = orig_fsize;
 	out_fat[0x1F4U / 4U] = 1UL;
-	out_fat[0x1F8U / 4U] = (UINT32)((csize > 32U) ? 32U : csize);
+	out_fat[0x1F8U / 4U] = (UINT32)((fw_bad_load && (csize > 32U)) ? 32U : csize);
 	return 1U;
 }

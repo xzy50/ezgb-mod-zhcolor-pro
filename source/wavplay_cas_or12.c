@@ -478,8 +478,9 @@ static void mp_stage_hdr10(const char *title)
 void v8_about_card_b(void) __banked
 {
 	extern UINT8 sgb_auto;
+	extern UINT8 fw_mod[2];
 	UINT8 fw, wkd, keys, p = 0U;
-	char fw_s[12];
+	char fw_s[16];
 	char th_ln[28];
 
 	hw_set_page(A000Address_read_FPGA_ver);
@@ -492,12 +493,19 @@ void v8_about_card_b(void) __banked
 	fw_s[p++] = 'W';
 	if (fw >= 10U) fw_s[p++] = (char)('0' + (UINT8)(fw / 10U));
 	fw_s[p++] = (char)('0' + (UINT8)(fw % 10U));
-	if (sgb_auto)
+	if (sgb_auto || fw_mod[0])
 	{
 		fw_s[p++] = '-';
 		fw_s[p++] = 'M';
 		fw_s[p++] = 'O';
 		fw_s[p++] = 'D';
+		if (fw_mod[0] && fw_mod[0] < 10U && fw_mod[1] < 10U)
+		{
+			fw_s[p++] = ' ';
+			fw_s[p++] = (char)('0' + fw_mod[0]);
+			fw_s[p++] = '.';
+			fw_s[p++] = (char)('0' + fw_mod[1]);
+		}
 	}
 	fw_s[p] = 0;
 
