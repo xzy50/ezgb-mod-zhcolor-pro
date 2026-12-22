@@ -1622,3 +1622,31 @@ void s4_rounded_box(UINT8 x0, UINT8 y0, UINT8 x1, UINT8 y1, UINT8 border_col, UI
 		s4_put_px((UINT8)(x1 + 2U), y1, shadow_col);
 	}
 }
+
+/* Bank 41: 黑白机底栏纯文字按键 (A / B / SE / ST / <>，仅 !cgb_mode 调用) */
+void s6_dmg_keycaps_b41(const UINT8 *k_in) __banked
+{
+	static const UINT8 base_xs[3] = { 0U, 40U, 80U };
+	UINT8 lb[3];
+	UINT8 s, kid, bx, tx, oam_s;
+
+	for (s = 0U; s < 3U; s++)
+	{
+		kid   = k_in[s];
+		bx    = base_xs[s];
+		oam_s = (UINT8)(25U + (s << 1));
+		shadow_OAM[oam_s].y = 0U;
+		shadow_OAM[(UINT8)(oam_s + 1U)].y = 0U;
+		s4_fill_rect(bx, 132U, (UINT8)(bx + 15U), 141U, 0U);
+		if (kid < 5U)
+		{
+			if (kid == 0U)      { lb[0] = 'A'; lb[1] = 0U; }
+			else if (kid == 1U) { lb[0] = 'B'; lb[1] = 0U; }
+			else if (kid == 2U) { lb[0] = 'S'; lb[1] = 'E'; lb[2] = 0U; }
+			else if (kid == 3U) { lb[0] = 'S'; lb[1] = 'T'; lb[2] = 0U; }
+			else                { lb[0] = '<'; lb[1] = '>'; lb[2] = 0U; }
+			tx = (kid < 2U) ? (UINT8)(bx + 7U) : (UINT8)(bx + 2U);
+			s4_text10(tx, 132U, lb, 3U, (UINT8)(bx + 16U));
+		}
+	}
+}

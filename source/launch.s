@@ -213,6 +213,9 @@ go:
         ldh     (0xFF), a               ; IE = 0 before any CGB speed check
         ld      a, #0x30
         ldh     (0x00), a               ; deselect P14/P15 so STOP never deadlocks on held A!
+        ld      a, (_launch_mode)       ; 新增：仅在 CGB 模式(_launch_mode == 2)才检测 KEY1
+        cp      #2
+        jr      nz, 40$
         ldh     a, (0x4D)
         rlca
         jr      nc, 40$

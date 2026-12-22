@@ -625,6 +625,27 @@ void s6_read_vram16_home(UINT16 vram_src, UINT8 *ram_dst) __naked
 	ld	l, e
 	ld	d, b
 	ld	e, c
+	ld	a, (#_cgb_mode)
+	or	a, a
+	jr	NZ, 00003$
+	ld	b, #8
+00010$:
+	di
+00011$:
+	ldh	a, (0x41)
+	and	a, #0x02
+	jr	NZ, 00011$
+	ld	a, (hl+)
+	ld	(de), a
+	inc	de
+	ld	a, (hl+)
+	ld	(de), a
+	ei
+	inc	de
+	dec	b
+	jr	NZ, 00010$
+	ret
+00003$:
 	ld	b, #4
 00001$:
 	di

@@ -238,7 +238,7 @@ UINT16 wp_idle_threshold_frames(void) __banked
 	static const UINT16 ftab[WP_TIME_COUNT] = {
 		0U, 300U, 600U, 900U, 1800U, 3600U
 	};
-	if (cfg_wp_mode == 0U || cfg_wp_time == 0U || cfg_wp_time >= WP_TIME_COUNT) return 0U;
+	if (!cgb_mode || cfg_wp_mode == 0U || cfg_wp_time == 0U || cfg_wp_time >= WP_TIME_COUNT) return 0U;
 	return ftab[cfg_wp_time];
 }
 
@@ -1735,6 +1735,7 @@ UINT8 wp_view_sd_idx(UINT16 real_idx) __banked
 	hw_set_page(A000Address_TF);
 
 	if (!is_ewp) return 0U;
+	if (!cgb_mode) return 1U;
 
 	wp_build_entry_fullpath(real_idx, wp_full_path, WP_FULLPATH_CAP);
 	if (!wp_load_sd_sram30(wp_full_path))
@@ -1835,6 +1836,7 @@ UINT8 wp_stage_music_clock_sram14_b(UINT8 style, const UINT8 *dt6, UINT8 build_t
 
 void wp_preview_active(void) __banked
 {
+	if (!cgb_mode) return;
 	wp_load_active_poster();
 	wp_run_loop(2U, 0U);
 }
@@ -1842,7 +1844,7 @@ void wp_preview_active(void) __banked
 void wp_enter_standby(void) __banked
 {
 	UINT8 w;
-	if (cfg_wp_mode == 0U) return;
+	if (!cgb_mode || cfg_wp_mode == 0U) return;
 	wp_load_active_poster();
 	wp_run_loop(0U, 0U);
 	for (w = 0U; w < 24U && joypad(); w++)

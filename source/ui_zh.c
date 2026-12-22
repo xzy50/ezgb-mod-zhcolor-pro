@@ -716,6 +716,8 @@ void s4_scroll_row12(UINT8 row, const UINT8 *s, UINT16 px_off) __banked
 
 static void s6_place_row_icon_oam(UINT8 row, UINT8 kind)
 {
+	if (!cgb_mode) return;   /* 新增：黑白机不加载CGB行图标精灵，避免读取背景VRAM花屏 */
+
 	static const UINT8 row_tiles[14] = {
 		S4_TILE_ROW_DIR, S4_TILE_ROW_GB, S4_TILE_ROW_GBC,
 		S4_TILE_ROW_VGM, S4_TILE_ROW_BOOK, S4_TILE_ROW_CLOCK,
@@ -1083,11 +1085,14 @@ void s6_open_wav_atomic(UINT8 tab_id, UINT16 pl_idx, UINT16 pl_tot, const UINT8 
 		s6_apply_tab_oam_only(tab_id, 1U);
 	}
 	s6_hide_body_sprites();
-	if (wav_ui_paused)
-		s6_place_spr1(32U, 76U, 115U, S4_TILE_PAUSE7, 5U);
-	else
-		s6_place_spr1(32U, 77U, 115U, S4_TILE_PLAY6, 5U);
-	s6_place_spr1(33U, kx, 103U, S4_TILE_KNOB4, 5U);
+	if (cgb_mode)
+	{
+		if (wav_ui_paused)
+			s6_place_spr1(32U, 76U, 115U, S4_TILE_PAUSE7, 5U);
+		else
+			s6_place_spr1(32U, 77U, 115U, S4_TILE_PLAY6, 5U);
+		s6_place_spr1(33U, kx, 103U, S4_TILE_KNOB4, 5U);
+	}
 	HW_BANK = S6_UI_SRAM_BANK;
 	hw_set_page(A000Address_SRAM);
 	s6_wait_vbl_lead();
@@ -1488,30 +1493,7 @@ static void s6_stage_keycaps_oam(const UINT8 *k_in)
 	}
 }
 
-static void s6_place_keycap_dmg(UINT8 key_slot, UINT8 key_id)
-{
-	static const UINT8 slot_tx[3] = { 0U, 5U, 10U };
-	UINT8 oam_slot = (UINT8)(25U + (key_slot << 1));
-	UINT8 tx = slot_tx[key_slot];
-	UINT8 r;
-	UINT16 row_base;
-
-	shadow_OAM[oam_slot].y = 0U;
-	shadow_OAM[(UINT8)(oam_slot + 1U)].y = 0U;
-	for (r = 0U; r < 9U; r++)
-	{
-		row_base = zh_ytab2[(UINT8)(133U + r)];
-		s4_dst = (UINT16)(row_base + ((UINT16)tx << 4));
-		s4_p0 = (key_id < 5U) ? 0xFFU : 0x00U;
-		s4_p1 = 0x00U;
-		s4_cnt = 1U;
-		s4_vram_set2();
-		s4_dst = (UINT16)(row_base + ((UINT16)(tx + 1U) << 4));
-		s4_p0 = 0x00U;
-		s4_cnt = 1U;
-		s4_vram_set2();
-	}
-}
+extern void s6_dmg_keycaps_b41(const UINT8 *k_in) __banked;
 
 static void s6_blast_bar_cols(const UINT8 *src, UINT8 ncols, UINT8 start_tx)
 {
@@ -1624,7 +1606,7 @@ static void s6_flush_bottom_bar_buf(UINT8 action, const UINT8 *k_in, const UINT8
 		s6_blast_book20_10_asm();
 		return;
 	}
-	{ UINT8 ki; for (ki = 0U; ki < 3U; ki++) s6_place_keycap_dmg(ki, k_in[ki]); }
+	s6_dmg_keycaps_b41(k_in);
 	s6_sync_oam_range(25U, 30U);
 	s6_blast_bar_cols(&bar200[0],   3U, 2U);
 	s6_blast_bar_cols(&bar200[30],  3U, 7U);
@@ -1693,6 +1675,7 @@ void s6_blast_book20_10(const UINT8 *buf200, UINT8 y) __banked
 
 void s6_place_music_sprites(UINT8 paused, UINT8 knob_x) __banked
 {
+	if (!cgb_mode) return;
 	s4_ensure_gfx();
 	if (paused)
 		s6_place_spr1(32U, 76U, 115U, S4_TILE_PAUSE7, 5U);

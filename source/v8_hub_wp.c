@@ -343,19 +343,35 @@ UINT8 v8_at_media_cat_root_b(void) __banked
    2. [媒体] 1-Frame 3-Category Hub (音乐 / 阅读 / 图片)
    ========================================================================== */
 
+extern UINT8 boot_regs[8];
+
+static UINT8 v8_show_hqmusic(void)
+{
+	/* boot_regs: [0]=F [1]=A [2]=C [3]=B; GBA leaves B bit0=1, GBC leaves 0 */
+	return (UINT8)(cgb_mode && ((boot_regs[3] & 0x01U) == 0U));
+}
+
 static void v8_render_media_hub(UINT8 sel)
 {
+	UINT8 show_hq = v8_show_hqmusic();
+	UINT8 row = 0U;
 	s6_list_cache_inv_b();
 	s4_page_begin();
 	strcpy(lfname_temp, ZHS_MEDIA_MUSIC);
-	s4_page_set_row(0U, S6_KIND_CAT_MUSIC,   (const UINT8 *)lfname_temp);
-	strcpy(lfname_temp, ZHS_MEDIA_HQMUSIC);
-	s4_page_set_row(1U, S6_KIND_CAT_HQMUSIC, (const UINT8 *)lfname_temp);
+	s4_page_set_row(row++, S6_KIND_CAT_MUSIC,   (const UINT8 *)lfname_temp);
+	if (show_hq)
+	{
+		strcpy(lfname_temp, ZHS_MEDIA_HQMUSIC);
+		s4_page_set_row(row++, S6_KIND_CAT_HQMUSIC, (const UINT8 *)lfname_temp);
+	}
 	strcpy(lfname_temp, ZHS_MEDIA_READ);
-	s4_page_set_row(2U, S6_KIND_CAT_READ,    (const UINT8 *)lfname_temp);
-	strcpy(lfname_temp, ZHS_MEDIA_IMAGE);
-	s4_page_set_row(3U, S6_KIND_CAT_IMAGE,   (const UINT8 *)lfname_temp);
-	s4_prepare_list_shell(1U, S4_BAR_MEDIA_HUB, (UINT16)(sel + 1U), 4U);
+	s4_page_set_row(row++, S6_KIND_CAT_READ,    (const UINT8 *)lfname_temp);
+	if (cgb_mode)
+	{
+		strcpy(lfname_temp, ZHS_MEDIA_IMAGE);
+		s4_page_set_row(row++, S6_KIND_CAT_IMAGE,   (const UINT8 *)lfname_temp);
+	}
+	s4_prepare_list_shell(1U, S4_BAR_MEDIA_HUB, (UINT16)(sel + 1U), row);
 	s4_defer_cursor(sel);
 	s4_page_commit();
 	s6_list_cache_inv_b();
@@ -365,7 +381,9 @@ UINT8 v8_media_hub_loop_b(void) __banked
 {
 	static const char * const cat_paths[4] = { "/music", "/gbm", "/book", "/image" };
 	static const UINT8 cat_modes[4]        = { 1U, 5U, 2U, 3U };
-	UINT8  sel = (s_media_hub_sel < 4U) ? s_media_hub_sel : 0U;
+	UINT8  show_hq = v8_show_hqmusic();
+	UINT8  nitems  = (UINT8)(2U + show_hq + (cgb_mode ? 1U : 0U));
+	UINT8  sel = (s_media_hub_sel < nitems) ? s_media_hub_sel : 0U;
 	UINT16 idle_frames = 0U, idle_lim;
 	UINT8  idle_sys_t, raw_pad, keys;
 
@@ -414,23 +432,24 @@ UINT8 v8_media_hub_loop_b(void) __banked
 		}
 		if (keys & J_UP)
 		{
-			sel = (sel > 0U) ? (UINT8)(sel - 1U) : 3U;
+			sel = (sel > 0U) ? (UINT8)(sel - 1U) : (UINT8)(nitems - 1U);
 			s_media_hub_sel = sel;
 			s4_set_cursor(sel);
-			s4_update_bottom_count((UINT16)(sel + 1U), 4U);
+			s4_update_bottom_count((UINT16)(sel + 1U), nitems);
 		}
 		else if (keys & J_DOWN)
 		{
-			sel = (sel < 3U) ? (UINT8)(sel + 1U) : 0U;
+			sel = (sel < (UINT8)(nitems - 1U)) ? (UINT8)(sel + 1U) : 0U;
 			s_media_hub_sel = sel;
 			s4_set_cursor(sel);
-			s4_update_bottom_count((UINT16)(sel + 1U), 4U);
+			s4_update_bottom_count((UINT16)(sel + 1U), nitems);
 		}
 		else if (keys & J_A)
 		{
+			UINT8 idx = (!show_hq && sel >= 1U) ? (UINT8)(sel + 1U) : sel;
 			s_media_hub_sel = sel;
-			s6_scan_media   = cat_modes[sel]; /* 1=Music, 5=HQ .GBM, 2=Book, 3=Image */
-			strcpy(currentpath, cat_paths[sel]);
+			s6_scan_media   = cat_modes[idx]; /* 1=Music, 5=HQ .GBM, 2=Book, 3=Image */
+			strcpy(currentpath, cat_paths[idx]);
 			browser_nav_reset_root();
 			browser_cache_inv(2U);
 			{
