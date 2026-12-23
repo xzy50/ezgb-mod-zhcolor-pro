@@ -102,6 +102,32 @@ void s6_fetch_raw_tab_slice_b(UINT8 raw_slot, UINT8 *dst170) __banked
 
 extern UINT8 cfg_tab_ord[4];
 extern void v9_compose_tab_slice_b(UINT8 vis_slot_act, UINT8 *dst170) __banked;
+static void s6_dmg_center_tab_slice(UINT8 *dst170)
+{
+    /* 10B/行 = 5 列 x 2bpp (p0,p1)；r=4..12 清掉左侧底托(x=2..15)并将文字(x=17..35)左移6px至x=11..29 */
+    UINT8 r, c2, c3, c4, m1, m2, m3;
+    for (r = 4U; r <= 12U; r++)
+    {
+        UINT8 *row = &dst170[(UINT8)(r * 10U)];
+        c2 = row[4];
+        c3 = row[6];
+        c4 = (UINT8)(row[8] & 0xF0U);
+        m1 = (UINT8)(c2 >> 2);
+        m2 = (UINT8)((UINT8)(c2 << 6) | (UINT8)(c3 >> 2));
+        m3 = (UINT8)((UINT8)(c3 << 6) | (UINT8)(c4 >> 2));
+        row[0] &= 0xC0U;
+        row[1] &= 0xC0U;
+        row[2]  = m1;
+        row[3]  = m1;
+        row[4]  = m2;
+        row[5]  = m2;
+        row[6]  = m3;
+        row[7]  = m3;
+        row[8] &= 0x0FU;
+        row[9] &= 0x0FU;
+    }
+}
+
 void s6_fetch_tab_slice(UINT8 slot, UINT8 *dst170) __banked
 {
     if (cfg_tab_ord[0] == 0U && cfg_tab_ord[1] == 1U && cfg_tab_ord[2] == 2U)
@@ -112,9 +138,13 @@ void s6_fetch_tab_slice(UINT8 slot, UINT8 *dst170) __banked
             return;
         }
         memcpy(dst170, &S6_TAB_SLICES[(UINT16)slot * 170U], 170U);
-        return;
     }
-    v9_compose_tab_slice_b(slot, dst170);
+    else
+    {
+        v9_compose_tab_slice_b(slot, dst170);
+    }
+    if (!cgb_mode)
+        s6_dmg_center_tab_slice(dst170);
 }
 
 extern UINT8 s6_spec_prev[16];
